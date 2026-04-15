@@ -1,0 +1,262 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard documental PETH</title>
+  <style>
+    :root {
+      --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+      --brand:#0f766e; --chip:#f1f5f9;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:1280px; margin:0 auto; padding:24px; }
+    .hero, .card { background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:0 8px 24px rgba(15,23,42,.05); }
+    .hero { padding:28px; margin-bottom:20px; }
+    .grid { display:grid; gap:20px; }
+    .grid-3 { grid-template-columns: 2fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-21 { grid-template-columns: 2fr 1fr; }
+    @media (max-width: 980px) {
+      .grid-3, .grid-2, .grid-21 { grid-template-columns:1fr; }
+      .itemgrid { grid-template-columns:1fr !important; }
+      h1 { font-size:30px !important; }
+    }
+    .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .metric { background:#f8fafc; border-radius:18px; padding:16px; border:1px solid var(--line); }
+    .metric .num { font-size:30px; font-weight:800; }
+    h1 { margin:6px 0 10px; font-size:42px; line-height:1.06; }
+    h2 { margin:0 0 14px; font-size:22px; }
+    p { margin:0; color:var(--muted); line-height:1.6; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .input { width:100%; padding:14px 16px; border:1px solid var(--line); border-radius:14px; font-size:15px; }
+    .btn, .tab {
+      border:1px solid var(--line); background:white; padding:10px 14px; border-radius:999px; cursor:pointer; color:var(--ink);
+    }
+    .btn.active, .tab.active { background:var(--brand); color:white; border-color:var(--brand); }
+    .badge { display:inline-block; padding:6px 10px; background:var(--chip); border:1px solid var(--line); border-radius:999px; font-size:12px; margin:0 6px 6px 0; color:#334155; }
+    .card { padding:20px; }
+    .cards { display:grid; gap:14px; }
+    .itemgrid { display:grid; gap:14px; grid-template-columns:repeat(3,1fr); margin-top:14px; }
+    .box { background:#f8fafc; border:1px solid var(--line); border-radius:18px; padding:14px; }
+    .small { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#64748b; margin-bottom:8px; font-weight:700; }
+    .tabs { display:flex; gap:10px; margin:20px 0; flex-wrap:wrap; }
+    .tabpanel { display:none; }
+    .tabpanel.active { display:block; }
+    .barline { margin-bottom:14px; }
+    .barhead { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; color:#475569; gap:12px; }
+    .bar { height:10px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
+    .fill { height:100%; background:linear-gradient(90deg, var(--brand), #14b8a6); }
+    .acc details { border:1px solid var(--line); border-radius:16px; padding:14px 16px; background:#fff; margin-bottom:10px; }
+    .acc summary { cursor:pointer; font-weight:700; }
+    .muted { color:#64748b; font-size:14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="grid grid-3">
+      <div>
+        <div class="muted">Dashboard de trazabilidad documental</div>
+        <h1>Dashboard documental · solo con información de 2 PDFs</h1>
+        <p>Este tablero solo contiene información proveniente de dos documentos: el PETH 2026 y el Informe de Cumplimiento de Requisitos Laborales 2026. Muestra el origen por página, el bloque temático, el contenido clave y el uso documental dentro de la trazabilidad.</p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="num">17</div><div class="muted">Fuentes trazadas</div></div>
+        <div class="metric"><div class="num">12</div><div class="muted">Páginas analizadas</div></div>
+        <div class="metric"><div class="num">10</div><div class="muted">Bloques temáticos</div></div>
+        <div class="metric"><div class="num">2</div><div class="muted">Documentos base</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-3">
+    <section class="card">
+      <h2>Buscador y filtros</h2>
+      <div class="row" style="margin-bottom:12px">
+        <input id="search" class="input" placeholder="Busca por documento, tema, página, metodología, dependencia, componente o conclusión">
+      </div>
+      <div class="row">
+        <button class="btn active filter" data-theme="Todos">Todos</button>
+        <button class="btn filter" data-theme="PETH">PETH</button>
+        <button class="btn filter" data-theme="Informe">Informe</button>
+        <button class="btn" id="countBtn">17 hallazgos</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cobertura por página</h2>
+      <div id="coverage"></div>
+    </section>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="tab1">Trazabilidad</button>
+    <button class="tab" data-tab="tab2">Mapa temático</button>
+    <button class="tab" data-tab="tab3">Automatización sugerida</button>
+  </div>
+
+  <section id="tab1" class="tabpanel active">
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="tab2" class="tabpanel">
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>Concentración por tema</h2>
+        <div id="themeBars"></div>
+      </div>
+      <div class="card">
+        <h2>Relación entre los 2 documentos</h2>
+        <div class="acc">
+          <details open><summary>PETH 2026</summary><p>Contiene identificación institucional, introducción, generalidades, marco normativo, alcance, objetivos, componentes, seguimiento y vigencia.</p></details>
+          <details><summary>Informe de cumplimiento 2026</summary><p>Contiene introducción, metodología de verificación, criterios de evaluación, resultados por dependencia, análisis, conclusiones y firma responsable.</p></details>
+          <details><summary>Elementos automatizables</summary><p>Inventario de fuentes por página, clasificación por documento, matriz de trazabilidad, indicadores del informe y navegación entre soportes documentales.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab3" class="tabpanel">
+    <div class="grid grid-21">
+      <div class="card">
+        <h2>Flujo automatizado sugerido</h2>
+        <div class="box" style="margin-bottom:10px"><div class="small">1. Cargar los 2 PDFs</div><p>Registrar el PETH 2026 y el Informe de Cumplimiento 2026, extraer texto por página y separar cada documento en bloques temáticos comparables.</p></div>
+        <div class="box" style="margin-bottom:10px"><div class="small">2. Clasificar y etiquetar</div><p>Asignar a cada fragmento el documento de origen, la página, la categoría, el tema y una nota de uso dentro del dashboard.</p></div>
+        <div class="box" style="margin-bottom:10px"><div class="small">3. Generar trazabilidad</div><p>Crear una matriz documento → página → bloque → resumen para dejar evidencia exacta de dónde salió cada dato o afirmación.</p></div>
+        <div class="box"><div class="small">4. Actualizar dashboard</div><p>Refrescar automáticamente métricas, filtros, cobertura por documento, resultados por dependencia y mapa temático cuando cambie cualquiera de los 2 PDFs.</p></div>
+      </div>
+      <div class="card">
+        <h2>Salida esperada</h2>
+        <div class="box" style="margin-bottom:10px">Trazabilidad por página</div>
+        <div class="box" style="margin-bottom:10px">Búsqueda por sección</div>
+        <div class="box" style="margin-bottom:10px">Relación fuente / uso</div>
+        <div class="box" style="margin-bottom:10px">Cruce entre los 2 PDFs</div>
+        <div class="box" style="margin-bottom:10px">Matriz normativa</div>
+        <div class="box">Base para auditoría interna</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const fuentes = [{"id": 1, "documento": "PETH 2026", "pagina": 1, "bloque": "Portada", "categoria": "Identificación", "titulo": "Identificación del plan", "resumen": "Título del documento, entidad territorial, categoría 6 y vigencia 2026.", "texto": "El Plan Estratégico del Talento Humano – PETH. Alcaldía Municipal de San Pedro – Valle del Cauca. Categoría 6. Vigencia 2026.", "uso": "Base de identificación institucional del plan.", "tema": "PETH"}, {"id": 2, "documento": "PETH 2026", "pagina": 2, "bloque": "Introducción", "categoria": "Planeación", "titulo": "Justificación del PETH", "resumen": "El PETH se presenta como instrumento de planeación para orientar la gestión integral del talento humano.", "texto": "Instrumento de planeación fundamental que orienta la gestión integral del talento humano...", "uso": "Sirve para rastrear la base conceptual del plan.", "tema": "PETH"}, {"id": 3, "documento": "PETH 2026", "pagina": 2, "bloque": "Introducción", "categoria": "Marco institucional", "titulo": "Alineación con MIPG", "resumen": "El PETH está alineado con el MIPG y con lineamientos del DAFP.", "texto": "El presente Plan se encuentra alineado con el Modelo Integrado de Planeación y Gestión – MIPG...", "uso": "Permite ubicar el soporte del marco de gestión.", "tema": "PETH"}, {"id": 4, "documento": "PETH 2026", "pagina": 3, "bloque": "Generalidades", "categoria": "Contexto territorial", "titulo": "Condición de municipio categoría 6", "resumen": "El documento prioriza acciones focalizadas y de alto impacto por limitaciones presupuestales y estructura administrativa ajustada.", "texto": "Dadas las condiciones propias de un municipio clasificado en categoría sexta...", "uso": "Sirve para justificar priorización y alcance institucional.", "tema": "PETH"}, {"id": 5, "documento": "PETH 2026", "pagina": 3, "bloque": "Tabla de generalidades", "categoria": "Criterios de gestión", "titulo": "Articulación MIPG y capacidad institucional", "resumen": "La tabla relaciona MIPG, estructura administrativa, capacidad presupuestal, necesidades del territorio y enfoque de priorización.", "texto": "Se adopta de manera diferencial, ajustando su implementación a la capacidad institucional del municipio...", "uso": "Se muestra como evidencia de criterios de priorización.", "tema": "PETH"}, {"id": 6, "documento": "PETH 2026", "pagina": 4, "bloque": "Marco normativo", "categoria": "Normatividad", "titulo": "Normativa aplicable", "resumen": "Incluye Constitución, Ley 909, Decretos 1083, 1499, 612, Ley 1562, Decreto 1072 y lineamientos DAFP.", "texto": "A continuación, se presenta el marco normativo aplicable...", "uso": "Sustento normativo del tablero.", "tema": "PETH"}, {"id": 7, "documento": "PETH 2026", "pagina": 4, "bloque": "Alcance", "categoria": "Cobertura", "titulo": "Población objetivo", "resumen": "Aplica a servidores públicos y también reconoce contratistas de apoyo a la gestión y prestación de servicios.", "texto": "El PETH 2026 aplica a todas las personas vinculadas...", "uso": "Permite trazar la cobertura institucional del plan.", "tema": "PETH"}, {"id": 8, "documento": "PETH 2026", "pagina": 5, "bloque": "Objetivos y componentes", "categoria": "Planeación", "titulo": "Objetivos y componentes del plan", "resumen": "Se establecen objetivo general, objetivos específicos, propósito y componentes como vacantes, previsión, PIC, bienestar y SG-SST.", "texto": "Fortalecer la gestión del talento humano... / Plan Anual de Vacantes / PIC / Bienestar / SG-SST.", "uso": "Sirve para visualizar la arquitectura del PETH.", "tema": "PETH"}, {"id": 9, "documento": "PETH 2026", "pagina": 6, "bloque": "Seguimiento y vigencia", "categoria": "Seguimiento", "titulo": "Desarrollo, evaluación y vigencia", "resumen": "El plan se desarrolla por ciclo de vida del servidor, con seguimiento mediante indicadores y vigencia anual 2026.", "texto": "El seguimiento al PETH 2026 se realizará mediante indicadores de gestión y resultados...", "uso": "Sustenta la parte de seguimiento dentro del dashboard.", "tema": "PETH"}, {"id": 10, "documento": "Informe de cumplimiento 2026", "pagina": 1, "bloque": "Introducción", "categoria": "Control", "titulo": "Finalidad del informe", "resumen": "El informe evidencia la verificación y validación integral del cumplimiento de requisitos laborales de los funcionarios municipales.", "texto": "Informe de Cumplimiento de Requisitos Laborales de los Funcionarios Municipales – Vigencia 2026...", "uso": "Sirve para mostrar el objetivo del documento de control.", "tema": "Informe"}, {"id": 11, "documento": "Informe de cumplimiento 2026", "pagina": 2, "bloque": "Metodología", "categoria": "Metodología", "titulo": "Recolección y consolidación de información", "resumen": "La información se recopiló desde FURAG 2026 y se contrastó con hojas de vida, actas de posesión y soportes documentales.", "texto": "La información fue obtenida a partir del listado oficial del FURAG 2026...", "uso": "Aporta trazabilidad de la fuente de datos del informe.", "tema": "Informe"}, {"id": 12, "documento": "Informe de cumplimiento 2026", "pagina": 2, "bloque": "Validación técnica", "categoria": "Metodología", "titulo": "Criterios de verificación", "resumen": "Se evaluaron nivel educativo, experiencia profesional, tipo de vinculación y correspondencia entre formación y funciones.", "texto": "Nivel educativo exigido / Experiencia profesional requerida / Tipo de vinculación / Correspondencia entre formación y funciones.", "uso": "Permite mostrar cómo se evaluó el cumplimiento.", "tema": "Informe"}, {"id": 13, "documento": "Informe de cumplimiento 2026", "pagina": 3, "bloque": "Resultados", "categoria": "Indicadores", "titulo": "Escala de cumplimiento", "resumen": "La escala distingue 100 %, 90–99 % y menor a 90 %, y reporta un cumplimiento general del 100 %.", "texto": "100 % / 90–99 % / Menor al 90 %... cumplimiento general del 100 %...", "uso": "Alimenta los indicadores globales del dashboard.", "tema": "Informe"}, {"id": 14, "documento": "Informe de cumplimiento 2026", "pagina": 4, "bloque": "Resultados del análisis", "categoria": "Dependencias", "titulo": "Distribución por dependencia", "resumen": "La tabla resume dependencias, número de funcionarios, tipo de vinculación predominante y cumplimiento de requisitos.", "texto": "Despacho del Alcalde / Secretaría de Gobierno / Secretaría de Hacienda / Secretaría de Planeación...", "uso": "Se usa para una vista comparativa por dependencia.", "tema": "Informe"}, {"id": 15, "documento": "Informe de cumplimiento 2026", "pagina": 5, "bloque": "Resultados globales", "categoria": "Resultados", "titulo": "Total general de funcionarios", "resumen": "El informe reporta 41 funcionarios en total y 100 % de cumplimiento general.", "texto": "Total general 41 funcionarios — 100 %.", "uso": "Se usa como métrica principal del informe.", "tema": "Informe"}, {"id": 16, "documento": "Informe de cumplimiento 2026", "pagina": 5, "bloque": "Análisis y observaciones", "categoria": "Hallazgos", "titulo": "Coherencia entre perfil y cargo", "resumen": "Se concluye que existe coherencia entre formación académica, experiencia profesional y responsabilidades asignadas.", "texto": "coherencia integral entre la formación académica, la experiencia profesional y las responsabilidades asignadas...", "uso": "Se incorpora como hallazgo cualitativo del informe.", "tema": "Informe"}, {"id": 17, "documento": "Informe de cumplimiento 2026", "pagina": 6, "bloque": "Conclusiones", "categoria": "Cierre", "titulo": "Conclusiones del informe", "resumen": "Se concluye cumplimiento al 100 %, alineación con FURAG y MIPG, y recomendación de actualización permanente de expedientes.", "texto": "La totalidad de los funcionarios y contratistas... cumplen al 100 %...", "uso": "Sirve para la sección de conclusiones y recomendaciones.", "tema": "Informe"}];
+let temaActivo = "Todos";
+
+function norm(v) {
+  return String(v ?? "").toLowerCase();
+}
+
+function filterData() {
+  const q = norm(document.getElementById("search").value);
+  return fuentes.filter((item) => {
+    const matchTheme = temaActivo === "Todos" || item.tema === temaActivo;
+    const hay = [
+      item.documento,
+      item.titulo,
+      item.resumen,
+      item.bloque,
+      item.categoria,
+      item.uso,
+      item.tema,
+      item.pagina
+    ].some((v) => norm(v).includes(q));
+    return matchTheme && hay;
+  });
+}
+
+function renderCoverage() {
+  const el = document.getElementById("coverage");
+  let out = "";
+  for (let page = 1; page <= 6; page++) {
+    const total = fuentes.filter((f) => f.pagina === page).length;
+    const pct = Math.min(100, (total / 4) * 100);
+    out += `
+      <div class="barline">
+        <div class="barhead"><span>Página ${page}</span><strong>${total} usos</strong></div>
+        <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }
+  el.innerHTML = out;
+}
+
+function renderThemeBars() {
+  const counts = {};
+  fuentes.forEach((f) => {
+    counts[f.tema] = (counts[f.tema] || 0) + 1;
+  });
+  const max = Math.max(...Object.values(counts), 1);
+  const el = document.getElementById("themeBars");
+  el.innerHTML = Object.entries(counts).map(([tema, total]) => `
+    <div class="barline">
+      <div class="barhead"><span>${tema}</span><strong>${total}</strong></div>
+      <div class="bar"><div class="fill" style="width:${(total / max) * 100}%"></div></div>
+    </div>
+  `).join("");
+}
+
+function renderCards() {
+  const registros = filterData();
+  document.getElementById("countBtn").textContent = `${registros.length} hallazgos`;
+  const el = document.getElementById("cards");
+  if (!registros.length) {
+    el.innerHTML = '<div class="card"><p>No hay resultados para ese filtro.</p></div>';
+    return;
+  }
+  el.innerHTML = registros.map((item) => `
+    <article class="card">
+      <div>
+        <span class="badge">Página ${item.pagina}</span>
+        <span class="badge">${item.categoria}</span>
+        <span class="badge">${item.tema}</span>
+        <span class="badge">${item.documento}</span>
+      </div>
+      <h2 style="margin-top:6px">${item.titulo}</h2>
+      <p class="muted">Bloque fuente: ${item.bloque}</p>
+      <div class="itemgrid">
+        <div class="box">
+          <div class="small">Qué dice la fuente</div>
+          <p>${item.resumen}</p>
+        </div>
+        <div class="box">
+          <div class="small">Texto base</div>
+          <p>${item.texto}</p>
+        </div>
+        <div class="box">
+          <div class="small">Uso dentro del dashboard</div>
+          <p>${item.uso}</p>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.getElementById("search").addEventListener("input", renderCards);
+
+document.querySelectorAll(".filter").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    temaActivo = btn.dataset.theme;
+    renderCards();
+  });
+});
+
+document.querySelectorAll(".tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tabpanel").forEach((panel) => panel.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+renderCoverage();
+renderThemeBars();
+renderCards();
+</script>
+</body>
+</html>
