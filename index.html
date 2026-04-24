@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | Convención Colectiva 2025-2026 SUNET San Pedro</title>
+  <style>
+    :root{
+      --bg:#eef2f7;
+      --panel:#ffffff;
+      --panel-2:#f8fafc;
+      --ink:#111827;
+      --muted:#64748b;
+      --line:#dbe3ef;
+      --brand:#0b2a4a;
+      --brand-2:#123f6d;
+      --brand-3:#1f6f9f;
+      --gold:#d9a441;
+      --gold-2:#fff5db;
+      --green:#0f8a5f;
+      --green-2:#e8f7f0;
+      --red:#b42318;
+      --red-2:#fff1f0;
+      --orange:#b45309;
+      --orange-2:#fff7ed;
+      --blue-2:#eaf3ff;
+      --shadow:0 22px 60px rgba(15,23,42,.12);
+      --shadow-soft:0 12px 30px rgba(15,23,42,.08);
+      --radius:22px;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220;
+      --panel:#121b2b;
+      --panel-2:#0f172a;
+      --ink:#e5edf8;
+      --muted:#9caec6;
+      --line:#273449;
+      --brand:#79b8ff;
+      --brand-2:#9ecbff;
+      --brand-3:#67e8f9;
+      --gold:#ffd166;
+      --gold-2:#342916;
+      --green:#7ee2b8;
+      --green-2:#0f2d25;
+      --red:#ff8b84;
+      --red-2:#321b1d;
+      --orange:#fdba74;
+      --orange-2:#332315;
+      --blue-2:#10243e;
+      --shadow:0 22px 60px rgba(0,0,0,.45);
+      --shadow-soft:0 12px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% -10%, rgba(31,111,159,.18), transparent 32%),
+        radial-gradient(circle at 90% 0%, rgba(217,164,65,.16), transparent 28%),
+        linear-gradient(180deg, var(--bg), var(--bg));
+      color:var(--ink);
+    }
+    a{color:inherit}
+    .app{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}
+    aside{
+      position:sticky;top:0;height:100vh;overflow:auto;padding:24px;
+      background:linear-gradient(180deg,var(--brand),#071c31 72%,#061423);
+      color:#fff;box-shadow:var(--shadow);z-index:10;
+    }
+    .brandBlock{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+    .seal{
+      width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#fff,#dff2ff);
+      color:#0b2a4a;display:grid;place-items:center;font-weight:950;font-size:20px;letter-spacing:-.03em;
+      box-shadow:0 15px 35px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.6)
+    }
+    .brandBlock h1{font-size:17px;line-height:1.16;margin:0;font-weight:850;letter-spacing:-.01em}
+    .brandBlock p{font-size:12px;line-height:1.3;margin:5px 0 0;color:rgba(255,255,255,.72)}
+    .sideCard{
+      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:16px;margin:18px 0;
+      backdrop-filter: blur(8px);
+    }
+    .sideCard .label{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:rgba(255,255,255,.62);font-weight:800;margin-bottom:6px}
+    .sideCard .big{font-size:31px;font-weight:950;line-height:1;letter-spacing:-.04em}
+    .sideCard .small{font-size:12px;color:rgba(255,255,255,.74);line-height:1.35;margin-top:6px}
+    nav{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+    nav a{
+      display:flex;align-items:center;gap:11px;text-decoration:none;color:rgba(255,255,255,.82);font-weight:750;font-size:14px;
+      padding:12px 14px;border-radius:16px;border:1px solid transparent;transition:.18s ease;
+    }
+    nav a:hover, nav a.active{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.18);transform:translateX(2px)}
+    .ico{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:15px;flex:0 0 auto}
+    main{padding:28px;min-width:0}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .crumb{font-size:13px;color:var(--muted);font-weight:700}
+    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    button,.btn{
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:11px 14px;border-radius:14px;font-weight:850;cursor:pointer;
+      box-shadow:var(--shadow-soft);transition:.18s ease;text-decoration:none;display:inline-flex;gap:8px;align-items:center;font-size:13px;
+    }
+    button:hover,.btn:hover{transform:translateY(-1px);border-color:rgba(31,111,159,.45)}
+    .btnPrimary{background:linear-gradient(135deg,var(--brand),var(--brand-3));color:white;border-color:transparent}
+    .hero{
+      position:relative;overflow:hidden;border-radius:30px;padding:34px;background:
+        linear-gradient(135deg,rgba(11,42,74,.96),rgba(16,76,119,.94)),
+        radial-gradient(circle at 85% 10%,rgba(217,164,65,.55),transparent 34%);
+      color:#fff;box-shadow:var(--shadow);margin-bottom:22px;
+    }
+    .hero:after{
+      content:"";position:absolute;right:-80px;top:-80px;width:310px;height:310px;border-radius:50%;
+      background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 66%);
+    }
+    .heroGrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:24px;position:relative;z-index:2}
+    .kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:850;color:rgba(255,255,255,.86);margin-bottom:16px}
+    .hero h2{font-size:42px;line-height:1.02;margin:0 0 14px;font-weight:950;letter-spacing:-.045em;max-width:980px}
+    .hero p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.82);max-width:900px;margin:0}
+    .heroMeta{display:grid;gap:10px}
+    .metaBox{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px}
+    .metaBox b{display:block;font-size:13px;margin-bottom:4px;color:#fff}
+    .metaBox span{font-size:12px;color:rgba(255,255,255,.74)}
+    .grid{display:grid;gap:18px}.grid.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);padding:20px;min-width:0}
+    .stat{position:relative;overflow:hidden}.stat:before{content:"";position:absolute;right:-35px;top:-35px;width:120px;height:120px;border-radius:38px;background:linear-gradient(135deg,rgba(31,111,159,.15),rgba(217,164,65,.14));transform:rotate(18deg)}
+    .stat .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;position:relative;z-index:1}.stat .n{font-size:34px;font-weight:950;letter-spacing:-.04em;line-height:1}.stat .t{font-size:12px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.08em}.stat .d{font-size:13px;color:var(--muted);line-height:1.45;margin-top:10px;position:relative;z-index:1}.stat .badge{font-size:12px;border-radius:999px;padding:7px 9px;font-weight:900;background:var(--blue-2);color:var(--brand)}
+    section{margin:22px 0}.sectionTitle{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 14px}.sectionTitle h3{font-size:24px;margin:0;font-weight:950;letter-spacing:-.03em}.sectionTitle p{font-size:13px;color:var(--muted);line-height:1.45;margin:6px 0 0;max-width:850px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}.tab{box-shadow:none;background:var(--panel-2);border-color:var(--line)}.tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;border-color:transparent}
+    .tabPanel{display:none}.tabPanel.active{display:block;animation:fadeIn .24s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .filters{display:grid;grid-template-columns:1.25fr repeat(4,minmax(150px,.5fr));gap:10px;margin-bottom:14px}.input,.select{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 13px;font-weight:700;outline:none}.input:focus,.select:focus{border-color:var(--brand-3);box-shadow:0 0 0 4px rgba(31,111,159,.12)}
+    .tableWrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+    table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;font-size:13px}th{position:sticky;top:0;z-index:1;text-align:left;background:var(--panel-2);border-bottom:1px solid var(--line);padding:13px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}td{padding:13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.42}tr:hover td{background:rgba(31,111,159,.04)}tr:last-child td{border-bottom:0}.topic{font-weight:900;color:var(--ink)}.sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:950;white-space:nowrap}.ok{background:var(--green-2);color:var(--green)}.no{background:var(--red-2);color:var(--red)}.review{background:var(--orange-2);color:var(--orange)}.info{background:var(--blue-2);color:var(--brand)}.gold{background:var(--gold-2);color:#8a5b05}.priorityAlta{background:var(--red-2);color:var(--red)}.priorityMedia{background:var(--orange-2);color:var(--orange)}.priorityBaja{background:var(--green-2);color:var(--green)}
+    .chapterCard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start}.chapterIcon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue-2),var(--gold-2));font-size:24px}.chapterCard h4{margin:0 0 6px;font-size:16px;font-weight:950}.chapterCard p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.chapterCard ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.65}
+    .accordion{display:grid;gap:10px}.accItem{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}.accHead{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:transparent;box-shadow:none;border:0;border-radius:0;padding:16px 18px;text-align:left}.accHead strong{font-size:15px}.accHead span{color:var(--muted);font-size:12px}.accBody{display:none;padding:0 18px 18px;color:var(--muted);line-height:1.6;font-size:14px}.accItem.open .accBody{display:block}.accItem.open .chev{transform:rotate(180deg)}.chev{transition:.18s ease}
+    .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.step{position:relative;padding:16px;border:1px solid var(--line);background:var(--panel);border-radius:20px;box-shadow:var(--shadow-soft)}.step:after{content:"";position:absolute;right:-13px;top:50%;width:13px;height:2px;background:var(--line)}.step:last-child:after{display:none}.step .num{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;display:grid;place-items:center;font-weight:950;margin-bottom:12px}.step h4{font-size:14px;margin:0 0 6px}.step p{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+    .chartGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chartBox{height:330px}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.legendItem{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-weight:800}.dot{width:10px;height:10px;border-radius:50%}.dot.green{background:var(--green)}.dot.red{background:var(--red)}.dot.orange{background:var(--orange)}.dot.blue{background:var(--brand-3)}.dot.gold{background:var(--gold)}
+    .notice{border:1px solid rgba(217,164,65,.35);background:var(--gold-2);color:var(--ink);border-radius:20px;padding:16px;line-height:1.55;font-size:14px}.notice strong{color:var(--orange)}
+    .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:18px}.miniList{display:grid;gap:10px}.mini{display:flex;gap:12px;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2)}.mini b{display:block;font-size:13px}.mini span{font-size:12px;color:var(--muted);line-height:1.4}.mini .mark{width:32px;height:32px;border-radius:12px;display:grid;place-items:center;background:var(--blue-2);color:var(--brand);font-weight:950;flex:0 0 auto}
+    .modalBackdrop{position:fixed;inset:0;background:rgba(2,6,23,.62);display:none;align-items:center;justify-content:center;padding:22px;z-index:50}.modalBackdrop.open{display:flex}.modal{background:var(--panel);color:var(--ink);border-radius:26px;box-shadow:var(--shadow);max-width:860px;width:100%;max-height:86vh;overflow:auto;border:1px solid var(--line)}.modalHead{display:flex;justify-content:space-between;gap:18px;align-items:start;padding:22px;border-bottom:1px solid var(--line)}.modalHead h3{margin:0;font-size:22px}.modalBody{padding:22px;display:grid;gap:14px}.detailGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.detailBox{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:12px}.detailBox b{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block;margin-bottom:5px}.detailBox span{font-size:13px;font-weight:800}.close{box-shadow:none}
+    .toast{position:fixed;right:22px;bottom:22px;background:var(--ink);color:var(--panel);border-radius:16px;padding:13px 15px;font-weight:850;display:none;z-index:80;box-shadow:var(--shadow)}.toast.show{display:block;animation:fadeIn .18s ease}
+    .printOnly{display:none}
+
+    /* === Vista móvil premium === */
+    .deviceHint{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:850}
+    .publishPanel{border:1px solid rgba(31,111,159,.22);background:linear-gradient(135deg,var(--panel),var(--panel-2));border-radius:28px;padding:18px;box-shadow:var(--shadow-soft)}
+    .publishGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
+    .publishPanel h3{margin:0 0 8px;font-size:22px;font-weight:950;letter-spacing:-.03em}
+    .publishPanel p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+    .publishSteps{display:grid;gap:10px}.publishStep{display:flex;gap:12px;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:12px}.publishStep .num{width:30px;height:30px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;display:grid;place-items:center;font-weight:950;flex:0 0 auto}.publishStep b{display:block;font-size:13px}.publishStep span{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:3px}
+    .mobilePreviewRibbon{display:none;position:sticky;top:0;z-index:40;margin:-14px -14px 14px;padding:10px 14px;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;font-weight:900;font-size:12px;letter-spacing:.02em;box-shadow:var(--shadow-soft);align-items:center;justify-content:space-between;gap:10px}.mobilePreviewRibbon button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.24);box-shadow:none;padding:8px 10px}
+    .matrixCards{display:none;gap:12px}.matrixCard{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:15px;box-shadow:var(--shadow-soft);display:grid;gap:10px}.matrixCardHead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.matrixCard h4{margin:0;font-size:15px;line-height:1.25}.matrixCard p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}.matrixCardMeta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.matrixCardMeta div{border:1px solid var(--line);background:var(--panel-2);border-radius:14px;padding:9px}.matrixCardMeta b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.matrixCardMeta span{font-size:12px;font-weight:800}.mobileOnly{display:none}
+    body.mobileMode{background:#060b14}.mobileModeShell{display:none}
+    body.mobileMode .app{max-width:430px;margin:22px auto;display:block;min-height:auto;border:1px solid rgba(255,255,255,.15);border-radius:38px;overflow:hidden;background:var(--bg);box-shadow:0 40px 100px rgba(0,0,0,.48)}
+    body.mobileMode .mobilePreviewRibbon{display:flex}
+    body.mobileMode aside{position:relative;height:auto;overflow:visible;padding:18px 14px 12px;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:none}
+    body.mobileMode .brandBlock{margin-bottom:10px} body.mobileMode .brandBlock h1{font-size:15px} body.mobileMode .brandBlock p{font-size:11px} body.mobileMode .seal{width:46px;height:46px;border-radius:15px;font-size:17px}
+    body.mobileMode aside .sideCard{display:none}
+    body.mobileMode nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+    body.mobileMode nav a{flex-direction:column;gap:4px;text-align:center;font-size:10px;line-height:1.15;padding:8px 4px;border-radius:14px;justify-content:center;min-height:58px} body.mobileMode nav a .ico{width:26px;height:26px;border-radius:10px;font-size:13px}
+    body.mobileMode main{padding:14px} body.mobileMode .topbar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--bg),rgba(238,242,247,.92));backdrop-filter:blur(10px);padding:10px 0;margin-bottom:10px;align-items:flex-start;flex-direction:column} body.mobileMode .actions{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px} body.mobileMode button, body.mobileMode .btn{white-space:nowrap;box-shadow:none;padding:10px 12px}
+    body.mobileMode .hero{padding:22px;border-radius:24px;margin-bottom:16px} body.mobileMode .heroGrid, body.mobileMode .chartGrid, body.mobileMode .twoCol, body.mobileMode .publishGrid{grid-template-columns:1fr} body.mobileMode .hero h2{font-size:28px;line-height:1.04} body.mobileMode .hero p{font-size:14px;line-height:1.55} body.mobileMode .grid.cols4, body.mobileMode .grid.cols3, body.mobileMode .grid.cols2, body.mobileMode .flow, body.mobileMode .filters{grid-template-columns:1fr}
+    body.mobileMode .sectionTitle{align-items:flex-start;flex-direction:column} body.mobileMode .sectionTitle h3{font-size:21px} body.mobileMode .card{padding:16px;border-radius:20px} body.mobileMode .stat .n{font-size:30px} body.mobileMode .chapterCard{grid-template-columns:44px 1fr} body.mobileMode .chapterIcon{width:44px;height:44px;border-radius:15px;font-size:20px} body.mobileMode .flow{gap:10px} body.mobileMode .step:after{display:none} body.mobileMode .matrixCards{display:grid} body.mobileMode .matrixTableWrap{display:none} body.mobileMode .detailGrid{grid-template-columns:1fr} body.mobileMode .chartBox{height:280px} body.mobileMode .modal{border-radius:24px;max-height:92vh} body.mobileMode .modalBackdrop{padding:10px}
+    @media(max-width:720px){
+      .publishGrid{grid-template-columns:1fr}.mobileOnly{display:inline-flex}.desktopOnly{display:none!important}aside{position:sticky;top:0;z-index:30;border-radius:0 0 24px 24px;box-shadow:var(--shadow-soft)}aside .sideCard{display:none}.brandBlock{margin-bottom:12px}nav{display:flex;flex-direction:row;overflow-x:auto;padding-bottom:4px;gap:8px;scroll-snap-type:x proximity}nav a{white-space:nowrap;flex:0 0 auto;scroll-snap-align:start}.matrixCards{display:grid}.matrixTableWrap{display:none}.matrixCardMeta{grid-template-columns:1fr}.publishPanel{border-radius:22px}.chartBox{height:280px}
+    }
+
+    @media(max-width:1180px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.heroGrid,.chartGrid,.twoCol{grid-template-columns:1fr}.grid.cols4{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr 1fr}.step:after{display:none}.filters{grid-template-columns:1fr 1fr}}
+    @media(max-width:720px){main{padding:16px}aside{padding:18px}.hero{padding:24px;border-radius:24px}.hero h2{font-size:31px}.grid.cols4,.grid.cols3,.grid.cols2,.flow,.filters{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.detailGrid{grid-template-columns:1fr}}
+    @media print{
+      aside,.topbar,.filters,.tabs,.actions,.btn,.modalBackdrop,.toast{display:none!important}
+      .app{display:block}.hero,.card{box-shadow:none;border:1px solid #ddd}.tabPanel{display:block!important}.chartBox{height:250px}.printOnly{display:block}
+      body{background:#fff;color:#000}main{padding:0}.hero{color:#000;background:#fff}.hero p,.metaBox span,.kicker{color:#333}.metaBox{border:1px solid #ddd;background:#fff}.hero:after{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside>
+      <div class="brandBlock">
+        <div class="seal">CC</div>
+        <div>
+          <h1>Convención Colectiva<br>2025-2026</h1>
+          <p>SUNET Seccional San Pedro · Resumen ejecutivo interactivo</p>
+        </div>
+      </div>
+      <div class="sideCard">
+        <div class="label">Tasa global visible</div>
+        <div class="big">84,4%</div>
+        <div class="small">76 puntos aprobados sobre 90 solicitudes informadas en la remisión sindical.</div>
+      </div>
+      <div class="sideCard">
+        <div class="label">Vigencia</div>
+        <div class="big">2025<br><span style="font-size:20px">a 2026</span></div>
+        <div class="small">Del 1 de enero de 2025 al 31 de diciembre de 2026.</div>
+      </div>
+      <nav id="sideNav">
+        <a href="#vision" class="active"><span class="ico">⌁</span>Visión ejecutiva</a>
+        <a href="#indicadores"><span class="ico">◉</span>Indicadores</a>
+        <a href="#capitulos"><span class="ico">▦</span>Capítulos</a>
+        <a href="#matriz"><span class="ico">☷</span>Matriz taxativa</a>
+        <a href="#ruta"><span class="ico">➜</span>Ruta de implementación</a>
+        <a href="#documental"><span class="ico">§</span>Mapa documental</a>
+        <a href="#control"><span class="ico">✓</span>Control administrativo</a>
+      </nav>
+      <div class="sideCard">
+        <div class="label">Uso sugerido</div>
+        <div class="small">Consulta gerencial, comité de seguimiento, talento humano, jurídica, presupuesto y archivo.</div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="mobilePreviewRibbon"><span>📱 Vista móvil simulada · interfaz compacta</span><button onclick="toggleMobileView()">Volver a escritorio</button></div>
+      <div class="topbar">
+        <div>
+          <div class="crumb">Dashboard administrativo · Alcaldía Municipal de San Pedro · SUNET</div>
+        </div>
+        <div class="actions">
+          <button id="viewToggleBtn" onclick="toggleMobileView()" title="Simular interfaz de celular">📱 Vista celular</button>
+          <button onclick="toggleTheme()" title="Cambiar tema">☾ Tema</button>
+          <button onclick="shareDashboard()">Compartir</button>
+          <button onclick="copyExecutiveSummary()">Copiar resumen</button>
+          <button class="btnPrimary" onclick="window.print()">Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+
+      <section class="hero" id="vision">
+        <div class="heroGrid">
+          <div>
+            <div class="kicker">Acto administrativo · tablero de consulta y seguimiento</div>
+            <h2>Resumen integral de la Convención Colectiva y los acuerdos laborales 2025-2026</h2>
+            <p>
+              Este dashboard sintetiza los compromisos identificados en el expediente de acuerdos colectivos entre la Administración Municipal de San Pedro y la organización sindical SUNET. Está diseñado para lectura ejecutiva, seguimiento de obligaciones, planeación presupuestal, control jurídico y socialización institucional.
+            </p>
+          </div>
+          <div class="heroMeta">
+            <div class="metaBox"><b>Documento base</b><span>PDF escaneado con remisión y pliegos de solicitudes para empleados públicos y trabajadores oficiales.</span></div>
+            <div class="metaBox"><b>Enfoque</b><span>Taxativo, operativo y administrativo: qué se acordó, quién debe actuar, qué soporte se requiere y cómo controlar.</span></div>
+            <div class="metaBox"><b>Alerta</b><span>Las obligaciones marcadas “por verificar” deben contrastarse con el PDF original antes de expedir actos o reconocer pagos.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="grid cols4">
+          <div class="card stat"><div class="top"><div><div class="t">Solicitudes informadas</div><div class="n">90</div></div><span class="badge">Total</span></div><div class="d">Suma de solicitudes reportadas para Personería, empleados públicos de Alcaldía y trabajadores oficiales.</div></div>
+          <div class="card stat"><div class="top"><div><div class="t">Puntos aprobados</div><div class="n">76</div></div><span class="badge">Aprobados</span></div><div class="d">Compromisos aprobados en la remisión final: 24 + 25 + 27.</div></div>
+          <div class="card stat"><div class="top"><div><div class="t">Capítulos de gestión</div><div class="n">9</div></div><span class="badge">5 + 4</span></div><div class="d">Cinco capítulos para empleados públicos y cuatro para trabajadores oficiales, más vigencia y publicidad.</div></div>
+          <div class="card stat"><div class="top"><div><div class="t">Meses de vigencia</div><div class="n">24</div></div><span class="badge">2025-2026</span></div><div class="d">Periodo administrativo de aplicación y seguimiento del acuerdo.</div></div>
+        </div>
+      </section>
+
+      <section id="indicadores">
+        <div class="sectionTitle">
+          <div><h3>Indicadores ejecutivos</h3><p>Lectura rápida de avance, composición del expediente y frentes que requieren mayor control administrativo.</p></div>
+        </div>
+        <div class="chartGrid">
+          <div class="card">
+            <h4 style="margin:0 0 10px;font-size:17px">Resultado visible por grupo</h4>
+            <canvas id="barChart" class="chartBox" width="720" height="330" aria-label="Gráfico de barras"></canvas>
+            <div class="legend"><span class="legendItem"><span class="dot blue"></span>Solicitudes</span><span class="legendItem"><span class="dot green"></span>Aprobadas</span></div>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 10px;font-size:17px">Estado operativo de compromisos priorizados</h4>
+            <canvas id="donutChart" class="chartBox" width="720" height="330" aria-label="Gráfico circular"></canvas>
+            <div class="legend"><span class="legendItem"><span class="dot green"></span>Acordado</span><span class="legendItem"><span class="dot red"></span>No acordado</span><span class="legendItem"><span class="dot orange"></span>Por verificar</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="capitulos">
+        <div class="sectionTitle">
+          <div><h3>Resumen por capítulos</h3><p>Organización temática del contenido para facilitar lectura institucional y asignación de responsabilidades.</p></div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="tab-ep">Empleados públicos</button>
+          <button class="tab" data-tab="tab-to">Trabajadores oficiales</button>
+          <button class="tab" data-tab="tab-adm">Lectura administrativa</button>
+        </div>
+        <div id="tab-ep" class="tabPanel active">
+          <div class="grid cols3">
+            <div class="card chapterCard"><div class="chapterIcon">⚖</div><div><h4>Cap. 1 · Derechos adquiridos y favorabilidad</h4><p>Protección de garantías salariales, prestacionales y convencionales; aplicación del principio de favorabilidad y no regresividad.</p><ul><li>Derechos adquiridos.</li><li>Progresividad y no regresividad.</li><li>Permiso remunerado por cumpleaños.</li></ul></div></div>
+            <div class="card chapterCard"><div class="chapterIcon">🏛</div><div><h4>Cap. 2 · Carrera administrativa y capacitación</h4><p>Procedimientos de jornada, actualización de reglamentos, estudios técnicos y fortalecimiento de capacidades institucionales.</p><ul><li>Estudio de cargas laborales.</li><li>Manual de funciones.</li><li>Plan institucional de capacitación.</li></ul></div></div>
+            <div class="card chapterCard"><div class="chapterIcon">✦</div><div><h4>Cap. 3 · Bienestar y estímulo</h4><p>Medidas de apoyo educativo, bienestar, salud, estímulos y seguimiento a clima laboral.</p><ul><li>Auxilios educativos.</li><li>Salud visual, oral y emocional.</li><li>Encuesta de satisfacción.</li></ul></div></div>
+            <div class="card chapterCard"><div class="chapterIcon">☷</div><div><h4>Cap. 4 · Derechos y garantías sindicales</h4><p>Permisos, garantías de organización, cumplimiento normativo y medidas de relacionamiento institucional.</p><ul><li>Permisos sindicales.</li><li>Teletrabajo.</li><li>Compensaciones y cumplimiento normativo.</li></ul></div></div>
+            <div class="card chapterCard"><div class="chapterIcon">$</div><div><h4>Cap. 5 · Salario y políticas salariales</h4><p>Reconocimiento de incrementos y análisis de estructura salarial conforme a disponibilidad, viabilidad y competencia administrativa.</p><ul><li>Incremento salarial.</li><li>Estudios salariales.</li><li>Articulación con presupuesto y nómina.</li></ul></div></div>
+            <div class="card chapterCard"><div class="chapterIcon">⏱</div><div><h4>Vigencia, publicidad y seguimiento</h4><p>Fija el periodo 2025-2026, reglas de prórroga, publicación institucional y comité de seguimiento bipartito.</p><ul><li>Publicación en carteleras y web.</li><li>Comité de seguimiento.</li><li>Revisión periódica.</li></ul></div></div>
+          </div>
+        </div>
+        <div id="tab-to" class="tabPanel">
+          <div class="grid cols2">
+            <div class="card chapterCard"><div class="chapterIcon">⚖</div><div><h4>Cap. 1 · Derechos adquiridos y favorabilidad</h4><p>Incluye estabilidad laboral, fuero circunstancial, retén social, campo de aplicación y titularidad del derecho de negociación colectiva.</p><ul><li>Campo de aplicación.</li><li>Retén social.</li><li>Permiso de cumpleaños.</li></ul></div></div>
+            <div class="card chapterCard"><div class="chapterIcon">✦</div><div><h4>Cap. 2 · Bienestar y estímulo</h4><p>Incorpora medidas de educación, salud, bienestar y apoyos complementarios sujetos a los términos acordados y a verificación presupuestal.</p><ul><li>Auxilio educativo.</li><li>Mesa de trabajo en salud.</li><li>Auxilio de gafas no acordado.</li></ul></div></div>
+            <div class="card chapterCard"><div class="chapterIcon">☷</div><div><h4>Cap. 3 · Derechos y garantías sindicales</h4><p>Regula permisos sindicales, apoyo a actividad sindical, garantías de fuero, compensaciones y obligaciones normativas.</p><ul><li>Permiso sindical.</li><li>Fortalecimiento sindical.</li><li>Quinquenios.</li></ul></div></div>
+            <div class="card chapterCard"><div class="chapterIcon">$</div><div><h4>Cap. 4 · Salario y políticas salariales</h4><p>Registra incrementos diferenciados por vigencia, dotación, seguridad industrial y otros compromisos salariales/laborales.</p><ul><li>Incremento 2025 y 2026.</li><li>Dotación.</li><li>Seguridad y operación.</li></ul></div></div>
+          </div>
+        </div>
+        <div id="tab-adm" class="tabPanel">
+          <div class="twoCol">
+            <div class="card">
+              <h4 style="margin:0 0 10px;font-size:17px">Lectura para acto administrativo</h4>
+              <p style="color:var(--muted);line-height:1.65;margin:0">El expediente debe convertirse en una ruta de cumplimiento con asignación expresa de responsables, fuente presupuestal cuando proceda, soporte normativo, evidencia documental y periodicidad de seguimiento. Para efectos administrativos, cada compromiso debe clasificarse como: reconocimiento directo, estudio técnico, mesa de trabajo, publicación/socialización, trámite de acto administrativo, o compromiso no acordado.</p>
+            </div>
+            <div class="card">
+              <h4 style="margin:0 0 10px;font-size:17px">Control recomendado</h4>
+              <div class="miniList">
+                <div class="mini"><div class="mark">1</div><div><b>Depuración jurídica</b><span>Validar competencia, alcance y soporte normativo antes de ordenar cumplimiento.</span></div></div>
+                <div class="mini"><div class="mark">2</div><div><b>Impacto presupuestal</b><span>Identificar compromisos con costo y disponibilidad presupuestal.</span></div></div>
+                <div class="mini"><div class="mark">3</div><div><b>Nómina y talento humano</b><span>Parametrizar incrementos, auxilios, permisos y compensaciones.</span></div></div>
+                <div class="mini"><div class="mark">4</div><div><b>Archivo y publicidad</b><span>Publicar, socializar y conservar evidencias de cumplimiento.</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="matriz">
+        <div class="sectionTitle">
+          <div><h3>Matriz taxativa de compromisos</h3><p>Busque, filtre y abra el detalle operativo de cada compromiso priorizado. Las columnas están pensadas para comité de seguimiento y preparación de actos administrativos.</p></div>
+          <div><button onclick="resetFilters()">Limpiar filtros</button></div>
+        </div>
+        <div class="card">
+          <div class="filters">
+            <input id="q" class="input" type="search" placeholder="Buscar por tema, obligación, responsable, soporte..." />
+            <select id="group" class="select"><option value="">Todos los grupos</option><option>Empleados públicos</option><option>Trabajadores oficiales</option><option>Transversal</option></select>
+            <select id="status" class="select"><option value="">Todos los estados</option><option>Acordado</option><option>No acordado</option><option>Por verificar</option></select>
+            <select id="priority" class="select"><option value="">Todas las prioridades</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+            <select id="chapter" class="select"><option value="">Todos los capítulos</option></select>
+          </div>
+          <div class="tableWrap matrixTableWrap">
+            <table id="matrixTable">
+              <thead><tr><th>ID</th><th>Grupo / capítulo</th><th>Compromiso</th><th>Alcance administrativo</th><th>Estado</th><th>Prioridad</th><th>Responsable</th><th>Soporte / evidencia</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="matrixCards" class="matrixCards" aria-label="Compromisos en formato móvil"></div>
+        </div>
+      </section>
+
+      <section id="ruta">
+        <div class="sectionTitle">
+          <div><h3>Ruta de implementación sugerida</h3><p>Secuencia práctica para convertir los acuerdos en acciones verificables, con trazabilidad y evidencia institucional.</p></div>
+        </div>
+        <div class="flow">
+          <div class="step"><div class="num">1</div><h4>Validar texto fuente</h4><p>Contrastar cada compromiso con el PDF original, firmas, anexos y páginas del expediente.</p></div>
+          <div class="step"><div class="num">2</div><h4>Clasificar obligaciones</h4><p>Separar compromisos de pago, actos administrativos, estudios, socialización y no acordados.</p></div>
+          <div class="step"><div class="num">3</div><h4>Asignar responsables</h4><p>Vincular Talento Humano, Jurídica, Hacienda, Gobierno, Control Interno y comité de seguimiento.</p></div>
+          <div class="step"><div class="num">4</div><h4>Proyectar soportes</h4><p>Elaborar resolución, circular, acta, cronograma, registro presupuestal o informe técnico según aplique.</p></div>
+          <div class="step"><div class="num">5</div><h4>Medir cumplimiento</h4><p>Actualizar semáforo, cargar evidencias y revisar trimestralmente con la organización sindical.</p></div>
+        </div>
+      </section>
+
+      <section id="documental">
+        <div class="sectionTitle">
+          <div><h3>Mapa documental del expediente</h3><p>Ubicación general de las piezas visibles en el PDF para consulta y verificación.</p></div>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead><tr><th>Páginas</th><th>Pieza documental</th><th>Contenido esencial</th><th>Uso recomendado</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill info">1-3</span></td><td class="topic">Remisiones SUNET</td><td>Entrega final de acuerdos colectivos aprobados para vigencia 2025-2026; informa resultados por Personería, Alcaldía y trabajadores oficiales.</td><td>Soporte de radicación, trazabilidad y antecedentes del acuerdo.</td></tr>
+              <tr><td><span class="pill info">4-18</span></td><td class="topic">Pliego empleados públicos</td><td>Condiciones laborales, sociales y familiares para empleados públicos del Municipio de San Pedro, sindicalizados.</td><td>Base para matriz de obligaciones de carrera administrativa y servidores públicos.</td></tr>
+              <tr><td><span class="pill info">19-31</span></td><td class="topic">Pliego trabajadores oficiales</td><td>Regulación de relaciones laborales de trabajadores oficiales sindicalizados para vigencia 2025-2026.</td><td>Base para compromisos convencionales, garantías sindicales, bienestar e incrementos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="control">
+        <div class="sectionTitle">
+          <div><h3>Control administrativo y recomendaciones</h3><p>Bloques de control para que el documento funcione como instrumento de gestión y no solo como resumen.</p></div>
+        </div>
+        <div class="twoCol">
+          <div class="card">
+            <h4 style="margin:0 0 12px;font-size:17px">Checklist de cumplimiento</h4>
+            <div class="accordion" id="checklist"></div>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 12px;font-size:17px">Alertas de gestión</h4>
+            <div class="notice"><strong>Alerta 1.</strong> Los reconocimientos económicos deben contar con disponibilidad presupuestal, validación de nómina y soporte jurídico.</div><br>
+            <div class="notice"><strong>Alerta 2.</strong> Los puntos “no acordados” no deben incluirse como obligación de cumplimiento, salvo que exista acto posterior que los incorpore.</div><br>
+            <div class="notice"><strong>Alerta 3.</strong> Debido a que el PDF base está escaneado, toda cifra, porcentaje, fecha o valor debe validarse antes de expedir actos administrativos.</div>
+          </div>
+        </div>
+      </section>
+
+      <p class="printOnly">Documento generado como dashboard de consulta. Validar contra el expediente original antes de usar como soporte jurídico definitivo.</p>
+    </main>
+  </div>
+
+  <div class="modalBackdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <div><h3 id="modalTitle"></h3><div id="modalSubtitle" class="sub"></div></div>
+        <button class="close" onclick="closeModal(event)">Cerrar</button>
+      </div>
+      <div class="modalBody" id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast">Resumen copiado</div>
+
+<script>
+const commitments = [
+  {id:'T-01', group:'Transversal', chapter:'Remisión y trazabilidad', topic:'Entrega final de acuerdos 2025-2026', summary:'Radicación y remisión de los acuerdos colectivos aprobados para la vigencia 2025-2026.', scope:'Debe conservarse como antecedente del expediente, soporte de negociación y punto de partida para seguimiento institucional.', status:'Acordado', priority:'Alta', responsible:'Secretaría General / Talento Humano / Archivo', evidence:'Radicado, oficio de remisión, acta final, expediente físico y digital.', page:'1-3', risk:'Trazabilidad documental'},
+  {id:'T-02', group:'Transversal', chapter:'Vigencia y publicidad', topic:'Vigencia 2025-2026', summary:'El acuerdo rige del 1 de enero de 2025 al 31 de diciembre de 2026.', scope:'Debe incorporarse en el acto administrativo, cronograma de cumplimiento, plan presupuestal y comité de seguimiento.', status:'Acordado', priority:'Alta', responsible:'Despacho / Jurídica / Talento Humano', evidence:'Acto administrativo, publicación y cronograma de seguimiento.', page:'15-16, 28-30', risk:'Aplicación temporal'},
+
+  {id:'EP-01', group:'Empleados públicos', chapter:'Cap. 1 · Derechos adquiridos', topic:'Derechos adquiridos', summary:'Respeto de derechos salariales, prestacionales y convencionales reconocidos a los empleados públicos.', scope:'Implica no desconocer beneficios vigentes y revisar cualquier modificación administrativa bajo principio de protección de derechos.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Jurídica', evidence:'Concepto jurídico, registro de beneficios y acto de implementación.', page:'7', risk:'Derechos laborales'},
+  {id:'EP-02', group:'Empleados públicos', chapter:'Cap. 1 · Derechos adquiridos', topic:'Progresividad y no regresividad', summary:'Continuidad de derechos individuales y colectivos pactados y prohibición de regresividad injustificada.', scope:'Todo ajuste debe preservar o mejorar condiciones reconocidas, salvo fundamento legal y acuerdo aplicable.', status:'Acordado', priority:'Alta', responsible:'Jurídica / Talento Humano', evidence:'Matriz comparativa de beneficios y conceptos previos.', page:'7', risk:'Contencioso laboral'},
+  {id:'EP-03', group:'Empleados públicos', chapter:'Cap. 1 · Derechos adquiridos', topic:'Principio de favorabilidad', summary:'Aplicación de la interpretación más favorable al empleado cuando exista duda en normas formales.', scope:'Debe incluirse como criterio de decisión en conceptos, respuestas a peticiones y actos internos.', status:'Acordado', priority:'Media', responsible:'Jurídica / Talento Humano', evidence:'Lineamiento interno o circular interpretativa.', page:'7', risk:'Interpretación normativa'},
+  {id:'EP-04', group:'Empleados públicos', chapter:'Cap. 1 · Derechos adquiridos', topic:'Participación en manuales de funciones', summary:'Participación de la organización sindical en estudios de carga y actualización de manuales de funciones y competencias.', scope:'La administración debe convocar y dejar evidencia de socialización, observaciones y respuesta institucional.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Planeación / Jurídica', evidence:'Actas de mesa, cronograma, estudios y matriz de observaciones.', page:'7-8', risk:'Gestión del talento humano'},
+  {id:'EP-05', group:'Empleados públicos', chapter:'Cap. 1 · Derechos adquiridos', topic:'Permiso remunerado por cumpleaños', summary:'Permiso remunerado de un día para el empleado que cumpla años.', scope:'Debe reglamentarse con solicitud previa, reporte al jefe inmediato y control de novedades.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Jefes de dependencia', evidence:'Circular, formato de solicitud y registro de permisos.', page:'8', risk:'Control de ausentismo'},
+
+  {id:'EP-06', group:'Empleados públicos', chapter:'Cap. 2 · Carrera y capacitación', topic:'Procedimiento para trabajo en horario extra laboral', summary:'Reglamentación del procedimiento requerido para labores en horario extra laboral.', scope:'Debe definir autorización previa, registro, compensación procedente y control de metas pactadas.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Secretaría General', evidence:'Procedimiento interno, formato de autorización y reportes.', page:'8', risk:'Nómina y jornada'},
+  {id:'EP-07', group:'Empleados públicos', chapter:'Cap. 2 · Carrera y capacitación', topic:'Actualización y socialización del reglamento interno', summary:'Actualización, socialización y entrega del reglamento interno de trabajo a los empleados.', scope:'Requiere versión oficial, socialización verificable y constancia de recibido.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Jurídica', evidence:'Reglamento actualizado, actas y listas de asistencia.', page:'8', risk:'Cumplimiento interno'},
+  {id:'EP-08', group:'Empleados públicos', chapter:'Cap. 2 · Carrera y capacitación', topic:'Estudio de cargas laborales', summary:'Realización de estudios de cargas laborales y revisión de planta de empleos.', scope:'Debe contar con metodología, cronograma, participación sindical y productos técnicos verificables.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Planeación / Hacienda', evidence:'Informe técnico, actas, matriz de cargas y recomendaciones.', page:'8-9', risk:'Estructura administrativa'},
+  {id:'EP-09', group:'Empleados públicos', chapter:'Cap. 2 · Carrera y capacitación', topic:'Plan institucional de capacitación', summary:'Inclusión de temas de sindicalismo, negociación y derechos de asociación en el plan de capacitación.', scope:'Debe incorporarse al PIC con presupuesto, programación y evaluación de asistencia.', status:'Acordado', priority:'Media', responsible:'Talento Humano', evidence:'PIC actualizado, cronograma, registros de capacitación.', page:'9', risk:'Formación institucional'},
+
+  {id:'EP-10', group:'Empleados públicos', chapter:'Cap. 3 · Bienestar y estímulo', topic:'Auxilio educativo para hijos menores', summary:'Auxilio del 20% de un salario mínimo mensual legal vigente para hijos menores de edad, según términos del acuerdo.', scope:'Debe reglamentarse con requisitos, documentos, disponibilidad presupuestal y trazabilidad de beneficiarios.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Hacienda', evidence:'Resolución, CDP/RP si aplica, formulario, soportes académicos.', page:'9-10', risk:'Impacto presupuestal'},
+  {id:'EP-11', group:'Empleados públicos', chapter:'Cap. 3 · Bienestar y estímulo', topic:'Cofinanciación educativa', summary:'Apoyo para estudios de pregrado, posgrado, diplomados y educación formal/no formal conforme al acuerdo.', scope:'Requiere criterios objetivos, disponibilidad presupuestal, comité o procedimiento de aprobación.', status:'Por verificar', priority:'Alta', responsible:'Talento Humano / Hacienda / Jurídica', evidence:'Reglamento de auxilios, convocatoria, soportes académicos.', page:'9', risk:'Presupuesto y equidad'},
+  {id:'EP-12', group:'Empleados públicos', chapter:'Cap. 3 · Bienestar y estímulo', topic:'Seguimiento a auxilios económicos', summary:'Seguimiento semestral o periódico a los auxilios reconocidos y soportes documentales.', scope:'Debe existir una matriz de beneficiarios, soportes, valores, fecha de pago y estado de legalización.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Hacienda', evidence:'Matriz de auxilios y actas de seguimiento.', page:'10', risk:'Auditoría'},
+  {id:'EP-13', group:'Empleados públicos', chapter:'Cap. 3 · Bienestar y estímulo', topic:'Mesa de salud oral y emocional', summary:'Conformación de espacio de trabajo para revisar alternativas de bienestar en salud oral y emocional.', scope:'No necesariamente implica pago automático; requiere mesa, diagnóstico y propuesta viable.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Seguridad y Salud en el Trabajo', evidence:'Acta de mesa, diagnóstico, plan de bienestar.', page:'10', risk:'Bienestar laboral'},
+  {id:'EP-14', group:'Empleados públicos', chapter:'Cap. 3 · Bienestar y estímulo', topic:'Estímulo por uso de bicicleta o transporte alternativo', summary:'Reconocimiento de estímulo asociado al uso de medio de transporte alternativo, según términos legales aplicables.', scope:'Debe reglamentarse con requisitos, declaración del servidor y control de aplicación.', status:'Acordado', priority:'Baja', responsible:'Talento Humano / SST', evidence:'Circular, formato de solicitud y registro de autorizaciones.', page:'11', risk:'Control administrativo'},
+  {id:'EP-15', group:'Empleados públicos', chapter:'Cap. 3 · Bienestar y estímulo', topic:'Encuesta de satisfacción laboral', summary:'Aplicación periódica de encuesta a funcionarios para evaluar ambiente y desempeño laboral.', scope:'Debe realizarse, analizarse y traducirse en plan de mejora con responsables.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Control Interno', evidence:'Encuesta, informe de resultados y plan de mejora.', page:'11', risk:'Clima organizacional'},
+  {id:'EP-16', group:'Empleados públicos', chapter:'Cap. 3 · Bienestar y estímulo', topic:'Horario flexible', summary:'Solicitud de implementación de horario flexible.', scope:'El documento visible lo registra como no acordado; no debe implementarse como obligación sin soporte posterior.', status:'No acordado', priority:'Baja', responsible:'Talento Humano / Jurídica', evidence:'Constancia de no acuerdo y archivo de la solicitud.', page:'12', risk:'Expectativa no exigible'},
+  {id:'EP-17', group:'Empleados públicos', chapter:'Cap. 3 · Bienestar y estímulo', topic:'Auxilio para gafas o lentes', summary:'Auxilio económico para gafas, lentes o monturas.', scope:'El documento visible registra el punto como no acordado para empleados públicos.', status:'No acordado', priority:'Baja', responsible:'Talento Humano / Hacienda', evidence:'Constancia de no acuerdo.', page:'12', risk:'Reconocimiento improcedente'},
+
+  {id:'EP-18', group:'Empleados públicos', chapter:'Cap. 4 · Garantías sindicales', topic:'Teletrabajo y trabajo en casa', summary:'Cumplimiento de lineamientos normativos sobre teletrabajo, trabajo en casa y modalidades laborales aplicables.', scope:'Debe verificarse norma vigente, elegibilidad de cargos, procedimiento y seguimiento.', status:'Acordado', priority:'Media', responsible:'Talento Humano / TIC / Jurídica', evidence:'Acto, política interna, matriz de cargos y seguimiento.', page:'12', risk:'Organización laboral'},
+  {id:'EP-19', group:'Empleados públicos', chapter:'Cap. 4 · Garantías sindicales', topic:'Programa de vivienda', summary:'Prioridad o apoyo en escenarios de vivienda de interés social.', scope:'El documento visible marca elementos como no acordados; cualquier gestión debe quedar como orientación, no obligación económica.', status:'No acordado', priority:'Baja', responsible:'Planeación / Talento Humano', evidence:'Archivo del punto y respuesta formal.', page:'13', risk:'Expectativa presupuestal'},
+  {id:'EP-20', group:'Empleados públicos', chapter:'Cap. 4 · Garantías sindicales', topic:'Incentivos por antigüedad', summary:'Incentivos por cumplimiento de años de servicio.', scope:'El documento visible registra el punto como no acordado para empleados públicos.', status:'No acordado', priority:'Baja', responsible:'Talento Humano / Hacienda', evidence:'Constancia de no acuerdo.', page:'13', risk:'Pago sin soporte'},
+  {id:'EP-21', group:'Empleados públicos', chapter:'Cap. 4 · Garantías sindicales', topic:'Póliza o seguro de vida', summary:'Gestión para póliza o seguro de vida para empleados públicos conforme disponibilidad y reglas aplicables.', scope:'Requiere estudio de mercado, fuente presupuestal y acto de contratación si procede.', status:'Acordado', priority:'Alta', responsible:'Hacienda / Talento Humano / Contratación', evidence:'Estudio previo, CDP, contrato o póliza.', page:'13-14', risk:'Contratación y presupuesto'},
+  {id:'EP-22', group:'Empleados públicos', chapter:'Cap. 4 · Garantías sindicales', topic:'Permiso para asociados sindicales', summary:'Permiso remunerado de dos veces al año para asociados de la organización sindical.', scope:'Debe reglamentarse con programación, autorización y control de continuidad del servicio.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Jefes de dependencia', evidence:'Circular, solicitudes, actos de permiso.', page:'14', risk:'Continuidad del servicio'},
+  {id:'EP-23', group:'Empleados públicos', chapter:'Cap. 4 · Garantías sindicales', topic:'Compensación Semana Santa', summary:'Compensación de tiempo para descanso remunerado en Semana Santa conforme programación institucional.', scope:'Debe emitirse acto o circular que defina jornada de compensación, excepciones y áreas críticas.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Secretaría General', evidence:'Circular de compensación y registros de asistencia.', page:'14', risk:'Jornada y servicio'},
+  {id:'EP-24', group:'Empleados públicos', chapter:'Cap. 5 · Salarios', topic:'Incremento salarial', summary:'Reconocimiento del incremento salarial aplicable, incluyendo puntos porcentuales adicionales según lo acordado.', scope:'Debe parametrizarse en nómina, calcular retroactivos si aplica y verificar disponibilidad presupuestal.', status:'Acordado', priority:'Alta', responsible:'Hacienda / Nómina / Talento Humano', evidence:'Decreto o acto salarial, nómina, CDP/RP, liquidaciones.', page:'15', risk:'Nómina y presupuesto'},
+  {id:'EP-25', group:'Empleados públicos', chapter:'Cap. 5 · Salarios', topic:'Estudio de estructura salarial', summary:'Solicitud de estudio técnico de estructura salarial.', scope:'El documento visible la registra como no acordada; podría abordarse como diagnóstico voluntario no obligatorio.', status:'No acordado', priority:'Baja', responsible:'Talento Humano / Hacienda', evidence:'Constancia de no acuerdo.', page:'15', risk:'Expectativa no pactada'},
+
+  {id:'TO-01', group:'Trabajadores oficiales', chapter:'Cap. 1 · Derechos y favorabilidad', topic:'Campo de aplicación convencional', summary:'Aplicación de la convención a trabajadores oficiales vinculados y sindicalizados, según reglas del documento.', scope:'Debe cruzarse planta, tipo de vinculación, afiliación y alcance temporal para evitar reconocimientos indebidos.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Jurídica', evidence:'Base de trabajadores oficiales y matriz de beneficiarios.', page:'21-23', risk:'Beneficiarios'},
+  {id:'TO-02', group:'Trabajadores oficiales', chapter:'Cap. 1 · Derechos y favorabilidad', topic:'Estabilidad laboral y fuero circunstancial', summary:'Garantías de estabilidad y protección durante negociación colectiva, con referencia a normas laborales aplicables.', scope:'Requiere control jurídico previo ante cualquier desvinculación, modificación o medida disciplinaria sensible.', status:'Acordado', priority:'Alta', responsible:'Jurídica / Talento Humano', evidence:'Conceptos jurídicos y matriz de estabilidad/fuero.', page:'21-23', risk:'Litigio laboral'},
+  {id:'TO-03', group:'Trabajadores oficiales', chapter:'Cap. 1 · Derechos y favorabilidad', topic:'Retén social', summary:'Aplicación de protección especial a sujetos de retén social conforme Decreto 190 de 2003 y demás normas.', scope:'Debe levantarse censo de posibles beneficiarios y soportes para toma de decisiones.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Jurídica', evidence:'Censo, soportes y concepto de procedencia.', page:'23', risk:'Protección reforzada'},
+  {id:'TO-04', group:'Trabajadores oficiales', chapter:'Cap. 1 · Derechos y favorabilidad', topic:'Permiso remunerado por cumpleaños', summary:'Permiso de un día remunerado para el trabajador oficial en la fecha de cumpleaños o compensación hábil.', scope:'Requiere procedimiento de solicitud, control de novedades y continuidad del servicio.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Jefes de área', evidence:'Formato de permiso y registro en novedades.', page:'23', risk:'Control de ausentismo'},
+
+  {id:'TO-05', group:'Trabajadores oficiales', chapter:'Cap. 2 · Bienestar y estímulo', topic:'Auxilio educativo hijos menores', summary:'Auxilio del 20% del salario mínimo mensual legal vigente para hijos menores, conforme requisitos pactados.', scope:'Debe reglamentarse con validación de edad, escolaridad, afiliación y disponibilidad presupuestal.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Hacienda', evidence:'Resolución, matriz de beneficiarios y soportes escolares.', page:'24', risk:'Impacto presupuestal'},
+  {id:'TO-06', group:'Trabajadores oficiales', chapter:'Cap. 2 · Bienestar y estímulo', topic:'Mesa de trabajo salud oral y visual', summary:'Conformación de mesa de trabajo para alternativas de salud oral y visual.', scope:'La mesa debe generar diagnóstico, propuesta y decisión documentada; no equivale por sí sola a pago automático.', status:'Acordado', priority:'Media', responsible:'Talento Humano / SST / Hacienda', evidence:'Actas, diagnóstico y plan de bienestar.', page:'24', risk:'Gestión de bienestar'},
+  {id:'TO-07', group:'Trabajadores oficiales', chapter:'Cap. 2 · Bienestar y estímulo', topic:'Auxilio de gafas o lentes', summary:'Auxilio para gafas, lentes de contacto o monturas.', scope:'El documento visible registra este punto como no acordado para trabajadores oficiales.', status:'No acordado', priority:'Baja', responsible:'Talento Humano / Hacienda', evidence:'Constancia de no acuerdo.', page:'25', risk:'Pago improcedente'},
+
+  {id:'TO-08', group:'Trabajadores oficiales', chapter:'Cap. 3 · Garantías sindicales', topic:'Permisos sindicales', summary:'Reconocimiento de permisos sindicales a miembros de junta directiva y representantes, según términos del acuerdo.', scope:'Debe reglamentarse número de días, beneficiarios, solicitud, autorización y continuidad del servicio.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Secretaría General', evidence:'Resolución o circular, solicitudes, registros de permisos.', page:'25', risk:'Gestión sindical'},
+  {id:'TO-09', group:'Trabajadores oficiales', chapter:'Cap. 3 · Garantías sindicales', topic:'Apoyo a actividad sindical', summary:'Compromiso de apoyo económico o presupuestal para fortalecimiento de actividad sindical, según texto visible.', scope:'Debe verificarse cuantía, fuente, competencia y forma legal de ejecución antes de cualquier desembolso.', status:'Por verificar', priority:'Alta', responsible:'Hacienda / Jurídica / Talento Humano', evidence:'Concepto jurídico, CDP, acto que defina mecanismo legal.', page:'25', risk:'Presupuesto y legalidad del gasto'},
+  {id:'TO-10', group:'Trabajadores oficiales', chapter:'Cap. 3 · Garantías sindicales', topic:'Compensación por trabajo adicional', summary:'Reglamentación de compensación de horas extra o trabajo por encima de jornada pactada.', scope:'Debe armonizarse con jornada ordinaria, autorización previa, registro y liquidación conforme norma laboral.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Nómina / Jurídica', evidence:'Procedimiento, autorizaciones y liquidaciones.', page:'26', risk:'Nómina y jornada'},
+  {id:'TO-11', group:'Trabajadores oficiales', chapter:'Cap. 3 · Garantías sindicales', topic:'Permiso anual para asociados', summary:'Permiso remunerado de dos veces al año para asociados de la organización sindical.', scope:'Debe emitirse procedimiento con programación y garantía de servicio.', status:'Acordado', priority:'Media', responsible:'Talento Humano / Jefes de área', evidence:'Circular, cronograma y solicitudes.', page:'26', risk:'Continuidad del servicio'},
+  {id:'TO-12', group:'Trabajadores oficiales', chapter:'Cap. 3 · Garantías sindicales', topic:'Descanso compensado Semana Santa', summary:'Compensación de tiempo para descanso remunerado en Semana Santa conforme programación institucional.', scope:'Debe formalizarse mediante acto o circular, con excepciones para áreas operativas críticas.', status:'Acordado', priority:'Alta', responsible:'Secretaría General / Talento Humano', evidence:'Circular y registros de compensación.', page:'26-27', risk:'Jornada y servicio'},
+  {id:'TO-13', group:'Trabajadores oficiales', chapter:'Cap. 3 · Garantías sindicales', topic:'Incentivo por quinquenios', summary:'Reconocimiento de incentivo pecuniario por años de servicio para trabajadores oficiales, según periodos indicados.', scope:'Requiere depurar antigüedad, beneficiarios, monto, fuente presupuestal y acto de reconocimiento.', status:'Acordado', priority:'Alta', responsible:'Talento Humano / Hacienda / Nómina', evidence:'Matriz de antigüedad, resolución, soporte presupuestal y nómina.', page:'27', risk:'Pago periódico'},
+
+  {id:'TO-14', group:'Trabajadores oficiales', chapter:'Cap. 4 · Salarios', topic:'Incremento salarial 2025 y 2026', summary:'Incremento salarial con puntos porcentuales adicionales a la pauta nacional según vigencia.', scope:'Debe aplicarse en nómina con control de retroactivos, disponibilidad y acto administrativo salarial.', status:'Acordado', priority:'Alta', responsible:'Hacienda / Nómina / Talento Humano', evidence:'Acto salarial, liquidaciones y reporte de nómina.', page:'28', risk:'Nómina y presupuesto'},
+  {id:'TO-15', group:'Trabajadores oficiales', chapter:'Cap. 4 · Salarios', topic:'Dotación y seguridad industrial', summary:'Reconocimiento y suministro de dotación, protección y elementos requeridos para trabajadores oficiales.', scope:'Debe articularse con SST, inventario, contratación y entrega con firma de recibido.', status:'Acordado', priority:'Alta', responsible:'SST / Almacén / Contratación / Hacienda', evidence:'Plan de compras, actas de entrega y soportes de SST.', page:'28', risk:'Seguridad laboral'},
+  {id:'TO-16', group:'Trabajadores oficiales', chapter:'Cap. 4 · Salarios', topic:'Seguridad vial y operación de conductores', summary:'Consideraciones frente a conductores y condiciones de seguridad establecidas por la normativa de tránsito.', scope:'Debe revisarse exposición a comparendos, operación vehicular, capacitación y protocolos internos.', status:'Acordado', priority:'Media', responsible:'SST / Secretaría General / Almacén', evidence:'Protocolo de conducción, capacitaciones y registros.', page:'28', risk:'Operación y tránsito'}
+];
+
+const checklist = [
+  {title:'1. Expediente y autenticidad', body:'Verificar que el expediente cuente con oficio de remisión, pliego, acta final, firmas, radicado, anexos y versión digital organizada. Cada actuación posterior debe citar el expediente y la vigencia.'},
+  {title:'2. Depuración de beneficiarios', body:'Cruzar planta de personal, tipo de vinculación, afiliación sindical, edad de hijos, antigüedad, cargo, dependencia y situación administrativa antes de reconocer beneficios.'},
+  {title:'3. Revisión presupuestal', body:'Todo compromiso económico requiere análisis de disponibilidad, fuente, rubro, CDP/RP cuando aplique y control de impacto en nómina o bienestar.'},
+  {title:'4. Actos administrativos', body:'Preparar resolución, circular, manual, procedimiento o acta según la naturaleza del compromiso. Los puntos no acordados deben archivarse como antecedente, no como obligación.'},
+  {title:'5. Comité de seguimiento', body:'Instalar comité bipartito con periodicidad definida, tablero de avance, responsables y evidencias. Recomendada revisión trimestral.'},
+  {title:'6. Publicidad y socialización', body:'Publicar en cartelera, intranet o sitio web, socializar con dependencias responsables y conservar listas de asistencia o constancias de envío.'}
+];
+
+const chapters = [...new Set(commitments.map(x=>x.chapter))];
+const chapterSelect = document.getElementById('chapter');
+chapters.forEach(ch=>{ const op=document.createElement('option'); op.value=ch; op.textContent=ch; chapterSelect.appendChild(op); });
+
+function statusClass(s){return s==='Acordado'?'ok':s==='No acordado'?'no':'review'}
+function priorityClass(p){return p==='Alta'?'priorityAlta':p==='Media'?'priorityMedia':'priorityBaja'}
+function renderTable(){
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  const group = document.getElementById('group').value;
+  const status = document.getElementById('status').value;
+  const priority = document.getElementById('priority').value;
+  const chapter = document.getElementById('chapter').value;
+  const tbody = document.querySelector('#matrixTable tbody');
+  const filtered = commitments.filter(x=>{
+    const hay = Object.values(x).join(' ').toLowerCase();
+    return (!q || hay.includes(q)) && (!group || x.group===group) && (!status || x.status===status) && (!priority || x.priority===priority) && (!chapter || x.chapter===chapter);
+  });
+  tbody.innerHTML = filtered.map(x=>`
+    <tr>
+      <td><span class="pill info">${x.id}</span></td>
+      <td><div class="topic">${x.group}</div><div class="sub">${x.chapter}</div></td>
+      <td><div class="topic">${x.topic}</div><div class="sub">${x.summary}</div></td>
+      <td>${x.scope}</td>
+      <td><span class="pill ${statusClass(x.status)}">${x.status}</span></td>
+      <td><span class="pill ${priorityClass(x.priority)}">${x.priority}</span></td>
+      <td>${x.responsible}</td>
+      <td><div>${x.evidence}</div><div class="sub">Pág. ${x.page} · Riesgo: ${x.risk}</div></td>
+      <td><button onclick="openDetail('${x.id}')">Ver</button></td>
+    </tr>`).join('');
+  const cards = document.getElementById('matrixCards');
+  if(cards){
+    cards.innerHTML = filtered.map(x=>`
+      <article class="matrixCard">
+        <div class="matrixCardHead">
+          <div><span class="pill info">${x.id}</span><h4>${x.topic}</h4></div>
+          <span class="pill ${statusClass(x.status)}">${x.status}</span>
+        </div>
+        <p>${x.summary}</p>
+        <div class="matrixCardMeta">
+          <div><b>Grupo</b><span>${x.group}</span></div>
+          <div><b>Capítulo</b><span>${x.chapter}</span></div>
+          <div><b>Prioridad</b><span class="pill ${priorityClass(x.priority)}">${x.priority}</span></div>
+          <div><b>Página / riesgo</b><span>Pág. ${x.page} · ${x.risk}</span></div>
+        </div>
+        <p><b>Alcance:</b> ${x.scope}</p>
+        <button onclick="openDetail('${x.id}')">Ver detalle administrativo</button>
+      </article>`).join('');
+  }
+}
+['q','group','status','priority','chapter'].forEach(id=>document.getElementById(id).addEventListener('input',renderTable));
+function resetFilters(){['q','group','status','priority','chapter'].forEach(id=>document.getElementById(id).value='');renderTable();}
+
+function openDetail(id){
+  const x = commitments.find(c=>c.id===id);
+  document.getElementById('modalTitle').textContent = `${x.id} · ${x.topic}`;
+  document.getElementById('modalSubtitle').textContent = `${x.group} · ${x.chapter}`;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="detailGrid">
+      <div class="detailBox"><b>Estado</b><span class="pill ${statusClass(x.status)}">${x.status}</span></div>
+      <div class="detailBox"><b>Prioridad</b><span class="pill ${priorityClass(x.priority)}">${x.priority}</span></div>
+      <div class="detailBox"><b>Página fuente</b><span>${x.page}</span></div>
+    </div>
+    <div class="detailBox"><b>Compromiso</b><span>${x.summary}</span></div>
+    <div class="detailBox"><b>Alcance administrativo</b><span>${x.scope}</span></div>
+    <div class="detailGrid">
+      <div class="detailBox"><b>Responsable sugerido</b><span>${x.responsible}</span></div>
+      <div class="detailBox"><b>Soporte o evidencia</b><span>${x.evidence}</span></div>
+      <div class="detailBox"><b>Riesgo de control</b><span>${x.risk}</span></div>
+    </div>
+    <div class="notice"><strong>Recomendación.</strong> Antes de ejecutar esta obligación, valide el texto exacto en el expediente original, confirme competencia, disponibilidad presupuestal si aplica y deje evidencia en el comité de seguimiento.</div>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal(e){
+  if(e.target.id==='modalBackdrop' || e.target.classList.contains('close')) document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+function renderChecklist(){
+  document.getElementById('checklist').innerHTML = checklist.map((x,i)=>`
+    <div class="accItem ${i===0?'open':''}">
+      <button class="accHead" onclick="this.parentElement.classList.toggle('open')"><div><strong>${x.title}</strong><br><span>Control recomendado</span></div><span class="chev">⌄</span></button>
+      <div class="accBody">${x.body}</div>
+    </div>`).join('');
+}
+
+function setupTabs(){
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tabPanel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  }));
+}
+
+function toggleMobileView(){
+  const on = !document.body.classList.contains('mobileMode');
+  document.body.classList.toggle('mobileMode', on);
+  const btn = document.getElementById('viewToggleBtn');
+  if(btn) btn.textContent = on ? '🖥 Vista escritorio' : '📱 Vista celular';
+  renderTable();
+  setTimeout(drawCharts,130);
+  showToast(on ? 'Vista celular activada' : 'Vista de escritorio activada');
+}
+function currentPublicUrl(){
+  if(location.protocol === 'file:' || location.href.includes('sandbox:')) return '';
+  return location.href;
+}
+function copyCurrentLink(){
+  const url = currentPublicUrl();
+  const text = url || 'Enlace no disponible en este momento.';
+  navigator.clipboard.writeText(text).then(()=>showToast(url ? 'Link copiado' : 'Nota copiada: publique el HTML para obtener URL pública')).catch(()=>showToast('No se pudo copiar el enlace'));
+}
+async function shareDashboard(){
+  const url = currentPublicUrl();
+  if(navigator.share && url){
+    try{ await navigator.share({title:document.title, text:'Dashboard ejecutivo Convención Colectiva 2025-2026 SUNET San Pedro', url}); showToast('Ventana de compartir abierta'); }
+    catch(e){ /* usuario canceló */ }
+  }else{
+    copyCurrentLink();
+  }
+}
+
+function toggleTheme(){
+  const current = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', current==='dark'?'light':'dark');
+  setTimeout(drawCharts,70);
+}
+function copyExecutiveSummary(){
+  const text = 'Resumen ejecutivo: La Convención Colectiva 2025-2026 SUNET San Pedro concentra compromisos laborales para empleados públicos y trabajadores oficiales. La remisión sindical informa 76 puntos aprobados sobre 90 solicitudes. Los ejes principales son derechos adquiridos, favorabilidad, carrera administrativa, bienestar, estímulos, garantías sindicales, salarios, publicidad y seguimiento. Se recomienda convertir cada compromiso en matriz de cumplimiento con responsable, evidencia, plazo, fuente presupuestal y validación jurídica.';
+  navigator.clipboard.writeText(text).then(()=>showToast('Resumen copiado'));
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+function css(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+function drawCharts(){ drawBarChart(); drawDonutChart(); }
+function drawBarChart(){
+  const canvas=document.getElementById('barChart'); const ctx=canvas.getContext('2d');
+  const w=canvas.width, h=canvas.height; ctx.clearRect(0,0,w,h);
+  const data=[{label:'Personería',sol:29,apr:24},{label:'Empleados públicos',sol:31,apr:25},{label:'Trabajadores oficiales',sol:30,apr:27}];
+  const max=34; const left=70, right=25, top=25, bottom=68; const chartW=w-left-right, chartH=h-top-bottom; const groupW=chartW/data.length;
+  ctx.font='700 13px Inter, Arial'; ctx.fillStyle=css('--muted'); ctx.textAlign='right';
+  for(let i=0;i<=4;i++){let y=top+chartH-(chartH*i/4); ctx.strokeStyle=css('--line'); ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(w-right,y); ctx.stroke(); ctx.fillText(Math.round(max*i/4),left-10,y+4);}
+  data.forEach((d,i)=>{
+    const x=left+i*groupW+groupW*.18; const bw=groupW*.22;
+    const h1=chartH*d.sol/max; const h2=chartH*d.apr/max;
+    ctx.fillStyle=css('--brand-3'); roundRect(ctx,x,top+chartH-h1,bw,h1,10,true);
+    ctx.fillStyle=css('--green'); roundRect(ctx,x+bw+8,top+chartH-h2,bw,h2,10,true);
+    ctx.fillStyle=css('--ink'); ctx.textAlign='center'; ctx.font='800 12px Inter, Arial'; ctx.fillText(d.sol,x+bw/2,top+chartH-h1-8); ctx.fillText(d.apr,x+bw+8+bw/2,top+chartH-h2-8);
+    ctx.fillStyle=css('--muted'); ctx.font='800 12px Inter, Arial'; wrapText(ctx,d.label,x+groupW*.26, h-42, groupW*.72,15);
+  });
+}
+function drawDonutChart(){
+  const canvas=document.getElementById('donutChart'); const ctx=canvas.getContext('2d'); const w=canvas.width,h=canvas.height; ctx.clearRect(0,0,w,h);
+  const counts=commitments.reduce((a,c)=>{a[c.status]=(a[c.status]||0)+1;return a;},{});
+  const data=[{label:'Acordado',value:counts['Acordado']||0,color:css('--green')},{label:'No acordado',value:counts['No acordado']||0,color:css('--red')},{label:'Por verificar',value:counts['Por verificar']||0,color:css('--orange')}];
+  const total=data.reduce((s,d)=>s+d.value,0); const cx=w*.34, cy=h*.48, r=108, inner=64; let start=-Math.PI/2;
+  data.forEach(d=>{const angle=(d.value/total)*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,start,start+angle); ctx.closePath(); ctx.fillStyle=d.color; ctx.fill(); start+=angle;});
+  ctx.globalCompositeOperation='destination-out'; ctx.beginPath(); ctx.arc(cx,cy,inner,0,Math.PI*2); ctx.fill(); ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle=css('--ink'); ctx.textAlign='center'; ctx.font='950 36px Inter, Arial'; ctx.fillText(total,cx,cy+8); ctx.font='800 12px Inter, Arial'; ctx.fillStyle=css('--muted'); ctx.fillText('compromisos',cx,cy+30);
+  ctx.textAlign='left'; let y=85; data.forEach(d=>{ctx.fillStyle=d.color; roundRect(ctx,w*.62,y-12,14,14,5,true); ctx.fillStyle=css('--ink'); ctx.font='900 16px Inter, Arial'; ctx.fillText(`${d.value} ${d.label}`,w*.66,y); ctx.fillStyle=css('--muted'); ctx.font='700 12px Inter, Arial'; ctx.fillText(`${Math.round(d.value/total*100)}% del tablero priorizado`,w*.66,y+19); y+=62;});
+}
+function roundRect(ctx,x,y,w,h,r,fill){ if(h<0){y+=h;h=Math.abs(h)}; ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); if(fill)ctx.fill(); }
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){ const words=text.split(' '); let line=''; let lines=[]; for(let n=0;n<words.length;n++){let test=line+words[n]+' '; if(ctx.measureText(test).width>maxWidth&&n>0){lines.push(line); line=words[n]+' ';}else line=test;} lines.push(line); lines.forEach((l,i)=>ctx.fillText(l.trim(),x,y+i*lineHeight)); }
+function observeNav(){
+  const links=[...document.querySelectorAll('#sideNav a')];
+  const ids=links.map(a=>a.getAttribute('href').slice(1));
+  const obs=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));} }); },{rootMargin:'-35% 0px -55% 0px',threshold:.05});
+  ids.forEach(id=>{const el=document.getElementById(id); if(el)obs.observe(el);});
+}
+window.addEventListener('resize',()=>{clearTimeout(window.__r);window.__r=setTimeout(drawCharts,120)});
+renderTable(); renderChecklist(); setupTabs(); drawCharts(); observeNav();
+</script>
+</body>
+</html>
